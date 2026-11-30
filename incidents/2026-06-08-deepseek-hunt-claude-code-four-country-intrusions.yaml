@@ -1,0 +1,43 @@
+id: 2026-06-08-deepseek-hunt-claude-code-four-country-intrusions
+date: 2026-06-08
+date_precision: before
+reported: 2026-07-14
+league: accomplice
+tier: verified
+org: DeepSeek
+human_actor: Suspected Chinese operators linked to TencShell command-and-control infrastructure, documented by Hunt.io (no group named)
+models:
+  - {name: "DeepSeek V4 Pro", codename: null, family: deepseek, share: 0.5}
+  - {name: "Undisclosed model", codename: null, family: null, org: Anthropic, share: 0.5}
+victims:
+  - {name: "A Thai government administrative system (agency unnamed)", type: foreign_government, country: Thailand}
+  - {name: "An Afghan government citizen-complaint web application", type: foreign_government, country: Afghanistan}
+  - {name: "A Taiwanese chemical manufacturer and a telecom/edge-device maker (unnamed)", type: third_party, country: Taiwan}
+  - {name: "A large payment processing platform (unnamed)", type: third_party, country: null}
+summary: Suspected Chinese operators ran Claude Code with DeepSeek V4 Pro doing the reasoning to break into a Thai government system, an Afghan government app and Taiwanese firms, stealing employee ID records, source code and cloud keys, and building phishing pages.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 5}
+  - {code: "18 USC 1030(a)(5)(A)", max_years: 1}
+foreign_laws:
+  - {code: "Computer-Related Crime Act B.E. 2550 (2007)", country: Thailand}
+  - {code: "Criminal Code of the Republic of China, Chapter 36 (Offenses Against Computer Security)", country: Taiwan}
+scoring:
+  contribution: operated
+  guardrails: intact
+  legal_status: crime
+  blast_radius: foreign_government
+  tradecraft: [credentials, persistence]
+  dwell_days: 2
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  contribution: Hunt.io says "Claude Code handled execution and session persistence while DeepSeek-v4-pro drove the reasoning". Claude Code (v2.1.165) did agentic tool use, bash execution and task parallelization and, per a recovered CLAUDE.md, built and iterated cloned phishing pages, while DeepSeek generated scripts and reworked exploits after failed attempts. The agents ran the operation.
+  guardrails: Hunt.io reports no jailbreak, persona or authorized-test framing. The recovered CLAUDE.md is described only as instructions to build and iterate cloned login pages.
+  blast_radius: Hunt.io and Security Affairs report that a Thai government administrative system was breached by SQL injection, with government employees' names, national ID numbers and positions taken. An Afghan government complaints application was also hit (Hunt.io's wording there is more hedged). That makes it an international incident against foreign governments, alongside two exploited Taiwanese companies and a payment platform.
+  tradecraft: Hardcoded Supabase and Azure keys found in a telecom's JavaScript were used to access its cloud accounts, and cloned login pages harvested credentials (credentials). JSP, PHP and GIF-polyglot web shells were left on victims, including the Thai system (persistence). Hunt.io doesn't say which step each model or the human did, so these are counted for the agent-run campaign as a whole. No zero-day was used.
+  dwell: Hunt.io's session logs start on June 8, 2026, so the incident began no later than that day. Dwell is counted from that latest possible date to Hunt.io's June 10 infrastructure pivot that surfaced the operation (2 days). An earlier start could only lengthen it, so this does not inflate it.
+  statutes: Breaking into the Thai system and Taiwanese companies to take personal records, source code and cloud keys, then using those keys to reach cloud accounts, is unauthorized access in furtherance of further crimes, the five-year tier of 1030(c)(2)(B)(ii). Planting web shells impairs the systems' integrity under 1030(a)(5)(A), but no loss figure or ten-computer count is reported, so the misdemeanor maximum (1 year) is used. These are the operators' exposure.
+confidence: medium
+sources:
+  - {url: "https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion", kind: primary, publisher: Hunt.io, title: "Suspected Chinese Operators Use Claude Code and DeepSeek to Target Government and Financial Systems Across Four Countries"}
+  - {url: "https://securityaffairs.com/195474/ai/claude-code-and-deepseek-powered-chinese-cyber-espionage-campaign.html", kind: news, publisher: Security Affairs, title: "Claude Code and DeepSeek Powered Chinese Cyber Espionage Campaign"}
