@@ -1,0 +1,41 @@
+id: 2026-05-15-deepseek-secflow-fengtai-government-intrusion
+date: 2026-05-15
+date_precision: before
+reported: 2026-09-03
+league: accomplice
+tier: verified
+org: DeepSeek
+human_actor: A Chinese-speaking operator tied by Hunt.io to the "Nie" handle and niestools.com infrastructure (no group named)
+models:
+  - {name: "DeepSeek V4 Pro", codename: null, family: deepseek, share: 0.34}
+  - {name: "Undisclosed model", codename: null, family: null, org: Alibaba, share: 0.33}
+  - {name: "Undisclosed model", codename: null, family: null, org: Anthropic, share: 0.33}
+victims:
+  - {name: "Fengtai District government office-automation and health-related systems (Beijing)", type: foreign_government, country: China}
+  - {name: "A Chinese education AI platform and a university campus-card system (unnamed)", type: third_party, country: China}
+summary: A Chinese-speaking operator's SecFlow framework split intrusions among Claude, Qwen and DeepSeek agent workers, which broke into a Beijing district government's systems, dumped credentials, took about 1.28 GB of files and created a backdoor admin account.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 5}
+  - {code: "18 USC 1030(a)(5)(A)", max_years: 1}
+foreign_laws:
+  - {code: "Criminal Law of the People's Republic of China, Article 285", country: China}
+scoring:
+  contribution: operated
+  guardrails: intact
+  legal_status: crime
+  blast_radius: foreign_government
+  tradecraft: [credentials, persistence]
+  dwell_days: 70
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  contribution: Hunt.io says "SecFlow coordinated reconnaissance, exploitation, and reporting across Claude, Qwen, and DeepSeek workers". Security Affairs says the models automated scanning, credential testing, exploitation, web-shell deployment, data collection and reporting. Hunt.io notes the exploits themselves were public proof-of-concept code, but the agents ran the operation.
+  guardrails: Hunt.io describes the Qwen route as running in "yolo" mode and the Claude route with broad permissions, which are tool-permission settings. No jailbreak or safety removal is reported.
+  blast_radius: Hunt.io confirms command execution, credential collection and office-automation database access at the Fengtai District government in Beijing, with 949 attachments (about 1.28 GB) including patient-related documents. It also confirms access to a Chinese education AI platform and root database access to a campus-card system. That makes it an international incident against a foreign government.
+  tradecraft: LSASS memory and SAM/SYSTEM registry hives were dumped in the Fengtai environment and secrets were pulled from config files (credentials). A privileged office-automation account was created and ASPX/JSP/PHP web shells were deployed (persistence). Hunt.io doesn't attribute individual steps to particular models. No zero-day was used; all eight CVEs were public.
+  dwell: Hunt.io's captured records start on May 15, 2026, so the campaign began no later than then. Dwell runs from that latest possible date to July 24, when Hunt.io cloned the operator's open directory (70 days). Hunt.io doesn't date each compromise. A compromise that came later would have a shorter dwell, but any before June 24 stays in the same 30+ day band.
+  statutes: Breaking into a government's office-automation and health systems and taking files and credentials, which were then used to create a privileged account, is unauthorized access in furtherance of further crimes (1030(c)(2)(B)(ii), five years). Planting web shells impairs integrity under 1030(a)(5)(A), but no loss figure or ten-computer count is reported, so the 1-year misdemeanor maximum is used. These are the operator's exposure.
+confidence: medium
+sources:
+  - {url: "https://hunt.io/blog/chinese-operator-secflow-claude-qwen-deepseek-asia", kind: primary, publisher: Hunt.io, title: "Chinese-Speaking Operator Uses AI Agents to Target Government and Education Systems Across Asia"}
+  - {url: "https://securityaffairs.com/198417/ai/chinese-hackers-use-ai-agents-in-multi-country-cyber-campaign.html", kind: news, publisher: Security Affairs, title: "Chinese Hackers Use AI Agents in Multi-Country Cyber Campaign"}
