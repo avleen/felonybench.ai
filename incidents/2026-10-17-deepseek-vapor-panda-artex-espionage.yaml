@@ -36,3 +36,4 @@ confidence: medium
 sources:
   - {url: "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/", kind: primary, publisher: CrowdStrike, title: "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign"}
   - {url: "https://thehackernews.com/2026/10/chinese-hackers-use-ai-powered-artex-to.html", kind: news, publisher: The Hacker News}
+  - {url: "https://www.bleepingcomputer.com/news/security/chinese-hackers-use-artex-ai-in-automated-attacks-against-200-orgs/", kind: news, publisher: BleepingComputer, title: "Chinese hackers use ARTEX AI in automated attacks against 200 orgs"}
