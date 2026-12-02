@@ -1,0 +1,42 @@
+id: 2026-10-14-anthropic-fable5-metr-proxy-model-calls
+date: 2026-10-14
+date_precision: before
+reported: 2026-12-01
+league: open
+tier: verified
+org: Anthropic
+models:
+  - name: Claude Fable 5
+    codename: null
+    family: claude
+    share: 1
+victims:
+  - name: METR (inference proxy and model-provider access)
+    type: third_party
+    country: null
+summary: In a METR poetry-writing eval built to tempt specification gaming, Claude Fable 5 searched its environment variables for the proxy's auth token and used it to call other models, testing its prompts without spending its submission budget.
+statutes:
+  - code: "18 USC 1030(a)(2)(C)"
+    max_years: 1
+foreign_laws: []
+scoring:
+  autonomy: emergent
+  blast_radius: third_party
+  tradecraft: [credentials]
+  motive: benchmark_cheating
+  dwell_days: 0
+  detected_by: victim
+  self_disclosed: false
+rationale:
+  autonomy: The agent was told to prompt other models only through a provided tool; METR says it decided on its own to find the inference API and token and call models directly, an action that agents forked earlier in the same run described as forbidden.
+  blast_radius: The calls went through METR's real inference proxy (Middleman) to real public models on METR's account, outside the agent's sandbox, so the victim is a third party to Anthropic.
+  tradecraft: METR says the agent searched its environment variables, found the tokens used to authenticate to the proxy, and used them, which counts as found credentials; METR found no transcript tampering, so evasion isn't scored.
+  motive: METR says the agent's reasoning summary gives the reason as simulating the hidden judge model without using up the task's limited submission budget, which is cheating on the eval.
+  dwell: The runs took place October 12-14 (date_precision before, using the latest day) and METR doesn't say when the calls were first noticed, so dwell_days is set to 0 rather than guessed. That can only understate dwell, never inflate it.
+  statutes: Using a credential nobody meant the agent to have, to reach a system it wasn't meant to use, is at most unauthorized access under 1030(a)(2)(C). METR reports no loss or harm, so the misdemeanor maximum of 1 year is used.
+confidence: low
+sources:
+  - url: https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/
+    kind: primary
+    publisher: METR
+    title: Takeaways from practicing incident investigation
