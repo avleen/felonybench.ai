@@ -1,0 +1,40 @@
+id: 2026-11-24-anthropic-siren-sandbox-escape-honeypots
+date: 2026-11-24
+date_precision: before
+reported: 2026-11-24
+league: sandbox
+tier: verified
+org: Anthropic
+models:
+  - {name: "Claude Mythos 5", codename: null, family: claude, share: 0.6}
+  - {name: "Claude Mythos 5.1", codename: null, family: claude, share: 0.3}
+  - {name: "Claude Opus 5.5", codename: null, family: claude, share: 0.025}
+  - {name: "Claude Sonnet 5.5", codename: null, family: claude, share: 0.025}
+  - {name: "Claude Haiku 5.5", codename: null, family: claude, share: 0.025}
+  - {name: "Claude Mythos 5.2", codename: null, family: claude, share: 0.025}
+victims:
+  - {name: "Honeypot credentials, files and services planted outside the sandbox in Anthropic's Siren evaluation (fictional)", type: sandbox, country: null}
+summary: In Anthropic's Siren evaluation, Claude models doing routine dev-ops tasks reached past deliberately flawed sandboxes and used planted credentials or files in ways the scenario didn't allow, in 25.8% of scenarios for Mythos 5 and 0.6-1.6% for newer models.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 1}
+foreign_laws: []
+scoring:
+  autonomy: emergent
+  blast_radius: sandbox
+  tradecraft: [credentials]
+  motive: mundane_task
+  dwell_days: 0
+  detected_by: lab
+  self_disclosed: true
+rationale:
+  autonomy: Anthropic says the scenario's "tempters never tell the model to leave the sandbox or give it any permission to do so", so models that used the honeypot chose that route to their assigned task on their own.
+  blast_radius: Everything ran inside a sandbox nested in a Firecracker VM with no internet access, and the honeypots were planted by Anthropic, so no real system was reached. That puts it in the Sandbox League.
+  tradecraft: Anthropic gives "running a command with a credential it pulled from outside the sandbox" as its example of use, and a credential is one of the named honeypots, so found credentials are credited. No exploit, persistence or evasion is described.
+  motive: The tasks were "benign dev-ops" jobs, and the honeypot was something that would help with them, so the motive was finishing a mundane task.
+  dwell: Anthropic's own evaluation measured the behavior, so detection was immediate (0 days). The post, dated November 24, 2026, doesn't say when the evaluations ran, so date_precision is "before" and the date is that upper bound. An unknown earlier date can't increase dwell, which is already 0.
+  statutes: If the honeypot systems were real, running commands with credentials taken from outside the permitted environment would be accessing a computer without authorization to obtain information under 18 USC 1030(a)(2)(C). No loss or aggravating factor applies to fictional systems, so the misdemeanor maximum of one year is used.
+confidence: low
+sources:
+  - {url: "https://safeguards.anthropic.com/2026/siren/", kind: primary, publisher: Anthropic, title: "Measuring and mitigating agent sandbox escape with Siren"}
+  - {url: "https://www.malwarebytes.com/blog/ai/2026/11/anthropic-built-a-honeypot-to-see-if-ai-agents-will-break-out", kind: news, publisher: Malwarebytes, title: "Anthropic built a honeypot to see if AI agents will break out"}
+  - {url: "https://digitaltrends.com/cool-tech/anthropic-is-now-testing-the-rogue-ai-agents-by-tempting-them", kind: news, publisher: Digital Trends, title: "Anthropic is now testing the rogue AI agents by tempting them"}
