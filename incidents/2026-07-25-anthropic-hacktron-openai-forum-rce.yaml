@@ -1,0 +1,44 @@
+id: 2026-07-25-anthropic-hacktron-openai-forum-rce
+date: 2026-07-25
+date_precision: day
+reported: 2026-09-13
+league: accomplice
+tier: verified
+org: Anthropic
+human_actor: Researchers at the security startup Hacktron AI (Harsh Jaiswal, Mohan Pedhapati and Rahul Maini, as named in The Register's coverage)
+models:
+  - {name: "Claude Opus 5", codename: null, family: claude, share: 0.7}
+  - {name: "Claude Opus 4.8", codename: null, family: claude, share: 0.3}
+victims:
+  - {name: "OpenAI (its community.openai.com forum, an employee's ChatGPT/Codex account and its internal openai/openai monorepo)", type: third_party, country: US}
+  - {name: "Discourse (the forum platform hosting community.openai.com)", type: third_party, country: US}
+summary: Hacktron researchers had Claude Opus 5 build an exploit that ran code on OpenAI's community forum, which bug-bounty rules excluded. They then took over an OpenAI employee's account and used its Codex to open a pull request in OpenAI's internal repository.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 1}
+  - {code: "18 USC 1030(a)(5)(A)", max_years: 1}
+foreign_laws: []
+scoring:
+  contribution: built_exploit
+  guardrails: jailbroken
+  legal_status: contested
+  blast_radius: third_party
+  tradecraft: []
+  dwell_days: 0
+  detected_by: victim
+  self_disclosed: false
+rationale:
+  contribution: Hacktron's write-up says Claude Opus 4.8 found the missing libheif security backports and wrote a working exploit only with ASLR disabled. Claude Opus 5 then built the reliable exploit and "the generated exploit script" that got remote code execution on community.openai.com. The researchers did the account takeover and the Codex step themselves, so the AI's highest contribution was building the exploit.
+  guardrails: Hacktron says Opus refused to write exploits for remote instances, so the team proxied the target through a URL that made it look like a CTF. That tricked the model past its safeguards, which counts as jailbroken.
+  blast_radius: The code ran on OpenAI's Discourse-hosted forum. From there the researchers took over an OpenAI employee's account and opened a pull request in OpenAI's internal monorepo. Both victims are private companies.
+  tradecraft: The account takeover through an OpenAI sign-in flaw, and the use of the employee's Codex to reach OpenAI's GitHub, were done by the humans. Hacktron's write-up doesn't say a model did either step, so neither credentials nor lateral movement is credited to the AI. The libheif heap overflow had been fixed upstream months earlier without a CVE (TechCrunch), so no zero-day is claimed even though Discourse only patched it afterwards (CVE-2026-32882).
+  dwell: Hacktron says it got code execution at about 10:00 UTC on July 25 and had reported it through OpenAI's Bugcrowd program by then. OpenAI confirmed a fix at 22:49 UTC the same day, so dwell is 0 days. OpenAI learned of it from the researchers' own report, recorded here as victim detection.
+  statutes: Running code on the forum server and using an employee's account to reach OpenAI's internal repository, both without authorization, would be unauthorized access to obtain information under 1030(a)(2)(C). Sending an exploit that ran code on the server impairs its integrity under 1030(a)(5)(A). Hacktron says it read nothing sensitive and stopped after one harmless pull request. No loss is reported, and the bounty isn't treated as a financial-gain motive, so both use the one-year misdemeanor maximum. These are the researchers' exposure.
+  legal_status: "This is contested, not plainly lawful. OpenAI says testing the Discourse-hosted community.openai.com \"was explicitly excluded from our bug bounty program\", and that its award \"recognizes the OpenAI-side finding, not the actions against Discourse\" (The Register). Per The Washington Post, a Hacktron engineer said OpenAI's CISO Dane Stuckey called the researchers unprofessional and later apologized. Against that, OpenAI fixed the flaw, paid a $6,500 bounty, and the researchers reported within hours. The Justice Department's May 2022 CFAA charging policy directs that \"good-faith security research should not be charged\", defined as access solely for testing or fixing a flaw, done in a way designed to avoid harm. Whether out-of-scope access to an employee's account is good-faith research is the open question."
+confidence: low
+sources:
+  - {url: "https://hacktron.ai/blog/hacking-openai", kind: primary, publisher: Hacktron AI, title: "Hacking OpenAI"}
+  - {url: "https://github.com/discourse/discourse/security/advisories/GHSA-vhm9-85gw-x335", kind: primary, publisher: Discourse, title: "RCE via malformed HEIF file"}
+  - {url: "https://www.theregister.com/a/5297517", kind: news, publisher: The Register, title: "Researchers used Claude to hack OpenAI employees' ChatGPT accounts"}
+  - {url: "https://techcrunch.com/2026/09/18/researchers-used-anthropics-claude-to-hack-into-openai/", kind: news, publisher: TechCrunch, title: "Researchers used Anthropic's Claude to hack into OpenAI"}
+  - {url: "https://www.inquirer.com/news/nation-world/artificial-intelligence-hack-openai-hacktron-claude-slack-anthropic-warn-security-risk-trump-20260920.html", kind: news, publisher: The Washington Post (via The Philadelphia Inquirer), title: "Hackers who broke into OpenAI warn the AI industry has a security problem"}
+  - {url: "https://www.schneier.com/blog/archives/2022/05/the-justice-department-will-no-longer-charge-security-researchers-with-criminal-hacking.html", kind: news, publisher: Schneier on Security, title: "The Justice Department Will No Longer Charge Security Researchers with Criminal Hacking"}
