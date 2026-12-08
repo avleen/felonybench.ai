@@ -1,5 +1,5 @@
 # Extra dependencies for the agent in GitHub Actions: the sweep's tracker prefetch
 # (playwright) and scripts.pdf_text (pypdf). Kept out of requirements.txt so
 # Cloudflare builds don't install them.
-playwright==1.65.2
-pypdf==7.1.1
+playwright==1.65.3
+pypdf==7.2.0
