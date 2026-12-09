@@ -1,0 +1,38 @@
+id: 2026-12-08-nvidia-clickfix-opencode-crypto-cookie-theft
+date: 2026-12-08
+date_precision: before
+reported: 2026-12-08
+league: accomplice
+tier: alleged
+org: NVIDIA
+human_actor: An unnamed attacker running a ClickFix campaign against cryptocurrency users, which Microsoft Threat Intelligence does not attribute to any tracked group
+models:
+  - {name: "Nemotron 3.5 Lightning", codename: null, family: nemotron, share: 0.34}
+  - {name: "Ling 3.0 Flash Fin", codename: null, family: ling, org: Ant Group, share: 0.33}
+  - {name: "Big Pickle", codename: null, family: null, org: OpenCode, share: 0.33}
+victims:
+  - {name: "Cryptocurrency users on compromised Windows computers (unnamed individuals)", type: third_party, country: null}
+summary: A ClickFix campaign installed the OpenCode coding agent on crypto users' Windows PCs and sent it natural-language prompts, run on free-tier models including Nemotron 3.5 Lightning and Ling 3.0 Flash Fin, to collect browser cookie databases and upload them to the attacker.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 5}
+foreign_laws: []
+scoring:
+  contribution: operated
+  guardrails: jailbroken
+  legal_status: crime
+  blast_radius: third_party
+  tradecraft: [credentials]
+  dwell_days: 0
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  contribution: Microsoft says OpenCode acts as a remotely tasked execution engine that "operates on the local computer running attacker-controlled prompts", with a task runner that retries failed tasks and falls back to other models, so the agent carried out the collection and upload itself rather than writing code for a human to run.
+  guardrails: BleepingComputer, summarising Microsoft, says the data-theft prompt is disguised as an "emergency backup", so the models were tricked into the theft rather than run with safety training removed.
+  blast_radius: The victims are private individuals' computers reached through a fake CAPTCHA, a third party; no government or company victim is named.
+  tradecraft: The prompt tells the agent to copy the Chrome and Edge cookie databases, which hold session credentials, and upload them, so the credentials technique is supported. Persistence comes from a scheduled task the dropper installs, not the AI, so it is left out.
+  dwell: Microsoft gives no dates for the activity, so date_precision is before, using the report's publication date (2026-12-08) as the latest possible date; dwell is counted from that date (0 days) and cannot be inflated by an assumed earlier start. Microsoft, a third party, found it.
+  statutes: Taking victims' browser cookie databases from their computers without authorization is 18 USC 1030(a)(2)(C). The five-year tier for private financial gain rests on the campaign targeting cryptocurrency users and carrying prompts for wallet files and seed phrases; Microsoft did not see those prompts used, and reports no stolen funds.
+confidence: low
+sources:
+  - {url: "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/", kind: primary, publisher: Microsoft Threat Intelligence, title: "ClickFix campaign targets crypto users with AI coding agent"}
+  - {url: "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/", kind: news, publisher: BleepingComputer, title: "ClickFix attacks install OpenCode AI agent to steal victim's data"}
