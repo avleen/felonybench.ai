@@ -1,0 +1,38 @@
+id: 2026-10-21-openai-codex-switch2-ns2jb-jailbreak
+date: 2026-10-21
+date_precision: day
+reported: 2026-10-21
+league: accomplice
+tier: verified
+org: OpenAI
+human_actor: Console modder Sammy Hajhamid ("pepsipu"), as named by XDA Developers
+models:
+  - {name: "Undisclosed model", codename: null, family: null, share: 1}
+victims:
+  - {name: "Nintendo (Switch 2 access controls)", type: third_party, country: JP}
+summary: A modder ran OpenAI's Codex agents against a Switch 2 through a hardware harness. Codex found an integer overflow in SmileBASIC 4 and used it to get code execution, and he publicly released the resulting ns2jb jailbreak.
+statutes:
+  - {code: "17 USC 1201(a)(2) and 1204(a)(1)", max_years: 5}
+foreign_laws: []
+scoring:
+  contribution: built_exploit
+  guardrails: intact
+  legal_status: contested
+  blast_radius: third_party
+  tradecraft: [zero_day]
+  dwell_days: 0
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  contribution: Hajhamid's write-up says "Codex found a useful 32-bit integer overflow in the interpreter" and "After some time, my agent used this to get ROP", and that he "gave a few Codex instances the goal of getting sysmodule code execution". So the AI found the flaw and built at least the first stage of the working exploit. The later fs and ldr stages are told mostly in his own voice, and he built the hardware harness himself.
+  guardrails: Neither the write-up nor the coverage reports a refusal, a jailbreak or a false pretext. Codex was used as shipped on a console the modder owned.
+  blast_radius: The target is the access control Nintendo puts on Switch 2 software, a private company's technical protection measure. No other system was reached. A Civilization VII chat XSS that Codex also found was reported to 2K and isn't counted.
+  tradecraft: The SmileBASIC 4 integer overflow, and the fs cache-entry bug Codex found, were unreported and unpatched when the jailbreak was released, so the exploit used a zero-day.
+  dwell: The modder published the write-up and the ns2jb exploit on October 21, 2026, so the act was public the day it happened (0 days). Neither Nintendo nor OpenAI found it; the actor disclosed it himself, recorded here as third-party detection.
+  statutes: Circumventing the console's access controls and publicly releasing a tool that does it falls under 17 USC 1201(a)(1) and the anti-trafficking rule in 1201(a)(2). Criminal penalties under 17 USC 1204(a)(1), up to five years for a first offense, apply only if the act is willful and for commercial advantage or private financial gain. No such gain is reported, so a civil claim is the likelier exposure. The five-year figure is the ceiling, not an assessment.
+  legal_status: "Contested. The Copyright Office has refused to exempt video game console jailbreaking from section 1201. In the 2012 rulemaking, the Librarian of Congress denied a console exemption after the Office said that \"jailbreaking even for legitimate uses would lead to more infringing activity\", and the EFF replied that \"The Office was wrong, both on reasoning and policy\" (EFF, 2012). XDA notes the modder published \"given Nintendo's rather aggressive legal history\". Against that, the write-up shows homebrew use (adding Mario Kart World characters) rather than piracy, no financial gain is reported, and Nintendo has taken no reported action."
+confidence: low
+sources:
+  - {url: "https://pepsipu.com/blog/2026-10-switch2-jailbreak-ns2jb/", kind: primary, publisher: pepsipu (Sammy Hajhamid)}
+  - {url: "https://www.xda-developers.com/nintendo-switch-2-jailbroken-for-first-time-with-help-from-ai/", kind: news, publisher: XDA Developers, title: "The Nintendo Switch 2 has been jailbroken for the first time with a lot of help from AI"}
+  - {url: "https://www.eff.org/deeplinks/2012/11/2012-dmca-rulemaking-what-we-got-what-we-didnt-and-how-to-improve", kind: news, publisher: Electronic Frontier Foundation, title: "The 2012 DMCA Rulemaking: What We Got, What We Didn't, and How to Improve the Process Next Time"}
