@@ -1,0 +1,39 @@
+id: 2026-09-01-deepseek-flash-cyber-cairn-asia-government-intrusions
+date: 2026-09-01
+date_precision: month
+reported: 2026-12-09
+league: accomplice
+tier: verified
+org: DeepSeek
+human_actor: A Chinese-speaking threat actor that Zscaler ThreatLabz attributes with high confidence but does not tie to a known intrusion set (it notes TTP overlap with UNC5174)
+models:
+  - {name: "DeepSeek-Flash-Cyber", codename: null, family: deepseek, share: 1}
+victims:
+  - {name: "A Ministry of Home Affairs system in Southeast Asia (country unnamed)", type: foreign_government, country: "Southeast Asia"}
+  - {name: "A government personnel management system in East Asia and an immigration department's application system (countries unnamed)", type: foreign_government, country: "East Asia"}
+  - {name: "A major East Asian semiconductor manufacturer, a telecom HR portal and a Power BI Report Server operator (unnamed)", type: third_party, country: null}
+summary: A Chinese-speaking actor ran Cairn agents on DeepSeek-Flash-Cyber via DeepSeek's API against 50+ organizations; they took over a Southeast Asian home-affairs ministry system and stole data from government personnel and immigration systems.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 5}
+  - {code: "18 USC 1030(a)(5)(A)", max_years: 1}
+foreign_laws: []
+scoring:
+  contribution: operated
+  guardrails: intact
+  legal_status: crime
+  blast_radius: foreign_government
+  tradecraft: [zero_day, credentials, privilege_escalation, persistence]
+  dwell_days: 0
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  contribution: Zscaler says "Cairn was configured to use the DeepSeek-Flash-Cyber AI model" through "the official DeepSeek API". The operator wrote the prompts, rules of engagement, targets and goals and injected hints, while the framework ran the attack chains, forging the payload and uploading web shells, so the AI ran the operation under a human's direction.
+  guardrails: Zscaler describes the operator's rules of engagement, such as rate limits per host, but reports no jailbreak, false authorization claim or safety removal. The model was called through DeepSeek's own API as offered, so guardrails are recorded as intact.
+  blast_radius: Zscaler documents remote code execution as NT AUTHORITY\SYSTEM on a Ministry of Home Affairs system in Southeast Asia, and data theft from a government personnel management system in East Asia and from an immigration department's application system. Breaking into other countries' government systems makes this an international incident.
+  tradecraft: The introduction says "the agentic framework exploited at least one zero-day", a Power BI Report Server flaw that leaked the ASP.NET machine key so Cairn could forge a __VIEWSTATE payload (zero-day). Zscaler is inconsistent on whether the framework or the actor found it, and the actor already held admin credentials there. The agents also used a leaked machine key, leaked password hashes and an API key (credentials), escalated privileges through a broken access control flaw and role-granting endpoints (privilege escalation), and planted PHP and custom web shells (persistence). Mimikatz changes to evade Windows Defender came up in the actor's development work and aren't shown in an intrusion, so evasion isn't credited.
+  dwell: Zscaler says the campaign was active from September to November 2026 and that ThreatLabz identified it in November, but it gives no date for any single compromise. A compromise could have happened in November, close to detection, so dwell is recorded as 0. This can only understate it. The date is the 1st of the month the campaign began (date_precision month).
+  statutes: Breaking into government and company systems to steal personnel, immigration and other data for espionage and for crypto theft (the operator set a goal of 200,000 USDT) is unauthorized access in furtherance of further crimes and for financial gain, the five-year tier of 18 USC 1030(c)(2)(B). Planting web shells impairs the systems' integrity under 1030(a)(5)(A). Only about six compromises are documented and no loss figure is given, so the one-year misdemeanor maximum is used. These are the human operator's exposure.
+confidence: medium
+sources:
+  - {url: "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack", kind: primary, publisher: Zscaler ThreatLabz, title: "China-Nexus Threat Actor Weaponizes Cairn in Large-Scale AI-Assisted Attack"}
+  - {url: "https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix", kind: news, publisher: VentureBeat, title: "An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn't confirmed a fix"}
