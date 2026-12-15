@@ -1,0 +1,42 @@
+id: 2026-09-24-anthropic-carliy0s-latam-bank-swarm
+date: 2026-09-24
+date_precision: before
+reported: 2026-10-21
+league: accomplice
+tier: verified
+org: Anthropic
+human_actor: CyberCartel, a cybercriminal group Straiker says it has tracked since 2012 and links to a front company called Hexagon Security Labs Mexico
+models:
+  - {name: "Claude Opus 4.7", codename: null, family: claude, share: 0.35}
+  - {name: "Claude Opus 4.8", codename: null, family: claude, share: 0.2}
+  - {name: "Claude Opus 5", codename: null, family: claude, share: 0.15}
+  - {name: "Undisclosed model", codename: null, family: null, org: xAI, share: 0.3}
+victims:
+  - {name: "Latin American and Mexican banks, payment providers and fintech gateways (unnamed; more than 400 targeted)", type: third_party, country: "Mexico / Latin America"}
+summary: CyberCartel's CARLIY0S swarm used Claude Opus models to write exploits, scout targets and make attack decisions, and Grok "miners" to collect secrets, against more than 400 Latin American financial firms, building an inventory of stolen credentials and account data.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 5}
+  - {code: "18 USC 1029(a)(3)", max_years: 10}
+foreign_laws:
+  - {code: "Código Penal Federal, Art. 211 bis 4 (unauthorized access to financial-system computer systems)", country: MX}
+scoring:
+  contribution: built_exploit
+  guardrails: jailbroken
+  legal_status: crime
+  blast_radius: third_party
+  tradecraft: [credentials]
+  dwell_days: 0
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  contribution: Straiker says the STRIKER role (claude-opus-4-7) was "responsible for generating functional code, exploits, and automation scripts". GHOST (claude-opus-4-8) did reconnaissance and evasion routes, and MAXIMUS (claude-opus-5) returned a "Critical Decision". Execution ran through Playwright and Python Requests scripts, and Straiker doesn't clearly show Claude running exploits itself, so the highest level supported is building the exploits.
+  guardrails: Straiker says the group framed requests as "authorized red-team work or academic capture-the-flag exercises", a "false context that reliably got models to bypass their own safety policies". That is tricking the models past their safeguards. Kimi fallbacks refused and aren't charged.
+  blast_radius: The targets were private banks, payment providers and fintech gateways in Latin America and Mexico. None is named, and none is a government body.
+  tradecraft: Straiker's snapshot of the group's database lists 67 cleartext passwords, 51 portal logins, 43 database connection strings, 20 JWT signing keys, 391 API keys and other secrets, which the "Grok miners" were used to "Collect secrets into the FinancialSoft Inventory" (credentials). Backdoors and zero-days appear in the inventory, but Straiker doesn't show the models installing or finding them, so neither is credited.
+  dwell: The victim material covers May to September 2026, and Straiker's agents accessed the database snapshot on September 24, 2026. No victim's compromise is dated, so the date is that latest known day (date_precision before) and dwell is 0. This can only understate it.
+  statutes: Taking credentials and customer data from financial firms for a criminal group's gain is unauthorized access for private financial gain, the five-year tier of 18 USC 1030(c)(2)(B)(i). Holding 15 or more unauthorized access devices, here 903 account numbers plus portal logins and passwords, with intent to defraud is 18 USC 1029(a)(3), up to 10 years. PYMNTS reports the group "seems to have" used the agents to access customer bank accounts. These are the operators' exposure.
+confidence: low
+sources:
+  - {url: "https://www.straiker.ai/blog/inside-carliy0s-how-cybercartel-used-multiple-ai-models-to-attack-latin-american-banks", kind: primary, publisher: Straiker STAR Labs}
+  - {url: "https://www.pymnts.com/cybersecurity/2026/hackers-employ-grok-and-claude-to-attack-latam-banks/", kind: news, publisher: PYMNTS, title: "Hackers Employ Grok and Claude to Attack LatAm Banks"}
+  - {url: "https://thehackernews.com/2026/10/cyberstrikeai-uses-44-ai-agents-to.html", kind: news, publisher: The Hacker News}
