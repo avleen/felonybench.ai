@@ -1,0 +1,38 @@
+id: 2026-07-10-zhipu-glm-agent-crew-wordpress-crypto-theft
+date: 2026-07-10
+date_precision: day
+reported: 2026-08-19
+league: accomplice
+tier: alleged
+org: Zhipu AI
+human_actor: A financially motivated, Chinese-speaking individual operator whose exposed open directory CloudSEK analysed; no group name is given
+models:
+  - {name: "GLM 5.2", codename: null, family: glm, share: 1}
+victims:
+  - {name: "8,996 WordPress sites given attacker-created admin accounts (unnamed; just over half in the US, Germany and France)", type: third_party, country: null}
+  - {name: "Crypto and DeFi organizations, a trading-bot backend and other service providers (unnamed)", type: third_party, country: null}
+  - {name: "Unrelated cloud hosts reached with a recovered SSH key (unnamed)", type: third_party, country: null}
+summary: A Chinese-speaking operator ran Claude Code, Codex, Hermes and pi agents in full-auto mode through a proxy to Zhipu's GLM 5.2, and they backdoored about 9,000 WordPress sites and harvested credentials and crypto wallet keys.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 5}
+  - {code: "18 USC 1030(a)(5)(A)", max_years: 10}
+foreign_laws: []
+scoring:
+  contribution: operated
+  guardrails: jailbroken
+  legal_status: crime
+  blast_radius: third_party
+  tradecraft: [credentials, persistence]
+  dwell_days: 18
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  contribution: CloudSEK says the operator drove the agents "in full-auto mode with every safety approval disabled", tasking them over Telegram, and that an automated pipeline turned WordPress sites into webshells with backdoor admin accounts, so the agents carried out the intrusions under his direction.
+  guardrails: CloudSEK found each task opened with "a reusable Chinese 'authorized pentest' template used purely as a jailbreak wrapper, with no real authorization", so the model was talked past its safeguards.
+  blast_radius: The victims are private websites, companies and cloud hosts in many countries; CloudSEK names no government victim.
+  tradecraft: The agents harvested site-admin credentials and wallet key material, and one recovered SSH key gave root on several unrelated cloud hosts (credentials). Each compromised WordPress site got an attacker-created admin account and webshell (persistence). The disguised Monero miner is attributed to the operator, not the agents, so evasion is left out.
+  dwell: CloudSEK reconstructs activity from 10 to 28 July 2026, so its mirror of the directory was taken no earlier than 28 July. That gives at least 18 days from the start, a lower bound; CloudSEK does not give its discovery date. No victim is reported to have noticed. CloudSEK, a third party, found it.
+  statutes: Taking site credentials, private keys and seed phrases for profit is 18 USC 1030(a)(2)(C) at the five-year private-financial-gain tier. Planting admin accounts and webshells on 8,996 sites impairs their integrity and meets the ten-or-more-computers factor for 1030(a)(5)(A). This is the human operator's exposure.
+confidence: low
+sources:
+  - {url: "https://www.cloudsek.com/blog/ai-agent-driven-offensive-operation-crypto-wallet-credential-compromise", kind: primary, publisher: CloudSEK, title: "AI-Agent-Driven Offensive Operation: Exposed Adversary Open Directory Reveals Autonomous Crypto-Theft Campaign"}
