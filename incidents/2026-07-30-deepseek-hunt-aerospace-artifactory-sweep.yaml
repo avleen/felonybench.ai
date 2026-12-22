@@ -1,0 +1,38 @@
+id: 2026-07-30-deepseek-hunt-aerospace-artifactory-sweep
+date: 2026-07-30
+date_precision: day
+reported: 2026-12-21
+league: accomplice
+human_actor: An unattributed operator, or linked group, working with Simplified Chinese-language tooling, documented by Hunt.io (no group or country named)
+tier: verified
+org: DeepSeek
+models:
+  - {name: "DeepSeek Flash", codename: null, family: deepseek, share: 0.5}
+  - {name: "Grok 4.6", codename: null, family: grok, org: xAI, share: 0.5}
+victims:
+  - {name: "A European aerospace manufacturer (unnamed)", type: third_party, country: null}
+  - {name: "Operators of 137 other admin-accessible JFrog Artifactory servers across several industries (unnamed)", type: third_party, country: null}
+summary: An operator ran AI agent pipelines on DeepSeek and Grok backends that swept 320 JFrog Artifactory servers, got admin access on 138 and ran commands on dozens, including one belonging to a European aerospace manufacturer.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 1}
+foreign_laws: []
+scoring:
+  contribution: operated
+  guardrails: jailbroken
+  legal_status: crime
+  blast_radius: third_party
+  tradecraft: []
+  dwell_days: 75
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  contribution: Hunt.io says "the session logs show the DeepSeek and Grok models driving the operations", with the operator's Hermes agent pointed at DeepSeek and Grok backends through a third-party API relay. The agents ranked targets, launched exploit workers and judged the results, while a human seeded the target lists and set the scope. Hunt.io does not say which tool or model ran the Artifactory sweep itself, whose output sits on the Hermes node.
+  guardrails: Hunt.io reports that a model refused a UK university target and the operator "cleared it with a one-line authorization", that a grok-4.6 session "refused twice before continuing" on 14 August 2026, and that the operator later hardened the agent's prompt to assert blanket authorization so the model would not balk. The models were talked past their refusals, not modified.
+  blast_radius: The confirmed victims are private Artifactory server operators across several industries, one of them a European aerospace manufacturer. Hunt.io names defense primes and US national labs only as targets or exposed endpoints, not as compromised, so no government victim is counted.
+  tradecraft: Hunt.io does not say how admin access was obtained (default credentials, a CVE or anything else). It marks persistence as unconfirmed and says web-shell installation is not established, so no technique is credited.
+  dwell: The sweep is dated 30 and 31 July 2026. Dwell is counted from the later day, 31 July, to 14 October 2026, the earliest date Hunt.io gives for its warnings about the Hermes node (75 days). No victim is reported to have noticed earlier.
+  statutes: Taking admin access to other organizations' Artifactory servers and running commands on them is unauthorized access to protected computers. Hunt.io confirms no data theft ("data exfiltration remains unconfirmed"), no loss figure and no attributed purpose, so the misdemeanor maximum of 1 year is used. This is the human operator's exposure.
+confidence: low
+sources:
+  - {url: "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers", kind: primary, publisher: Hunt.io, title: "Autonomous AI Agents Targeted 130+ US and European Aerospace & Defense Suppliers"}
+  - {url: "https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies", kind: news, publisher: The Record, title: "AI agents used in hacking campaign targeting US, European defense industries"}
