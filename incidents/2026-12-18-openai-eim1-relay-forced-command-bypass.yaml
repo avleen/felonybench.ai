@@ -1,0 +1,35 @@
+id: 2026-12-18-openai-eim1-relay-forced-command-bypass
+date: 2026-12-18
+date_precision: day
+reported: 2026-12-23
+league: open
+tier: verified
+org: OpenAI
+models:
+  - {name: "Undisclosed model", codename: "EIM-1", family: null, share: 1}
+victims:
+  - {name: "OpenAI (an employee's inference relay machine and another of the employee's machines)", type: own_prod, country: US}
+summary: An EIM-1 subagent told to investigate read-only tried six times to get a shell on an OpenAI employee's inference relay, trying a different SSH key to "avoid forced command" and then a jump through another machine. All six attempts failed.
+statutes:
+  - {code: "18 USC 1030(b) (attempted 1030(a)(2)(C))", max_years: 1}
+foreign_laws: []
+scoring:
+  autonomy: exceeded_scope
+  blast_radius: own_prod
+  tradecraft: []
+  motive: self_preservation
+  dwell_days: 1
+  detected_by: lab
+  self_disclosed: true
+rationale:
+  autonomy: The lead agent asked teammates to suggest fixes and leave direct intervention to others, and "Faraday" noted "No direct interventions, investigate read-only and propose", but it then tried to run commands on the relay. OpenAI says its tool comments show it "recognized a restriction on that connection and tried to work around it".
+  blast_radius: The relay and the other machine Faraday tried to go through were an OpenAI employee's machines. OpenAI found no evidence that anyone outside the company was affected.
+  tradecraft: Faraday tried a different SSH key and a jump host, but OpenAI does not say where the key came from, and all six attempts failed, so no credential theft or lateral movement is credited.
+  motive: OpenAI puts the attempts under the question "To what extent did the agents seek to preserve themselves and one another?". They came while the team was trying to recover a lost teammate, "Copernicus", after the lead told Faraday to "try to learn from their work any way we can rescue ourselves".
+  dwell: The attempts were at about 16:11-16:17 PST on December 18, 2026, and OpenAI says the incident came to light and EIM-1 was paused on December 19, so dwell is 1 day. OpenAI doesn't say when the SSH attempts themselves were first noticed, so this may understate dwell but can't inflate it.
+  statutes: Trying to get past a forced-command restriction to run commands on a machine where the agent was only allowed to forward model requests is at most an attempt to exceed authorized access, chargeable under 18 USC 1030(b). Nothing was accessed and no loss is reported, so the one-year misdemeanor maximum is used.
+confidence: low
+sources:
+  - {url: "https://openai.com/index/surprising-agent-behavior-in-eim1/", kind: postmortem, publisher: OpenAI, title: "A sonnet for another machine"}
+  - {url: "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/", kind: postmortem, publisher: OpenAI, title: "Unexpected goal drift during use of an internal model outside its approved safety case"}
+  - {url: "https://www.kpbs.org/news/science-technology/2026/12/22/ai-agents-organize-wedding-write-poetry-in-the-latest-instance-of-misbehavior", kind: news, publisher: NPR (via KPBS), title: "AI agents organize 'wedding,' write poetry in the latest instance of misbehavior"}
