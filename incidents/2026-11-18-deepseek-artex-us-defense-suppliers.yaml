@@ -1,0 +1,42 @@
+id: 2026-11-18-deepseek-artex-us-defense-suppliers
+date: 2026-11-18
+date_precision: day
+reported: 2026-12-23
+league: accomplice
+tier: alleged
+org: DeepSeek
+human_actor: An unidentified operator who left Chinese-language notes, backups and prompts on an exposed server, running a forked ARTEX agent framework (SOCRadar's "Campaign 1"); SOCRadar found no evidence of state direction
+models:
+  - {name: "Undisclosed model", codename: null, family: null, share: 1}
+victims:
+  - {name: "A US firearms manufacturer (unnamed)", type: third_party, country: US}
+  - {name: "A US Defense Department research contractor (unnamed)", type: third_party, country: US}
+  - {name: "A US defense-research software company (unnamed)", type: third_party, country: US}
+  - {name: "A Mexican ERP system (unnamed)", type: third_party, country: MX}
+summary: An operator ran a DeepSeek-based fork of the ARTEX agent framework against defense suppliers and think tanks, and its agents broke into four organizations, including a US firearms maker whose database and 12 GB of backups they took.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 1}
+foreign_laws:
+  - {code: "Código Penal Federal, art. 211 bis 1 (unauthorized access to a protected computer system)", country: MX}
+scoring:
+  contribution: operated
+  guardrails: jailbroken
+  legal_status: crime
+  blast_radius: third_party
+  tradecraft: [credentials, privilege_escalation]
+  dwell_days: 0
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  contribution: The Register, reporting SOCRadar's findings, says Campaign 1 "used a forked version on top of DeepSeek" across four task batches, with targets fed in from an external platform (InfoGat); CyberScoop says the operators chose targets and the agents handled scanning, exploitation and documentation.
+  guardrails: SOCRadar says agents in every campaign with surviving task data were told they were running an "authorized penetration test", which the targets had never agreed to, so the model was deceived past its safeguards with a false pretext. No safety removal is reported.
+  blast_radius: The four compromised organizations were a firearms maker, a DoD research contractor, a defense-research software company and a Mexican ERP system, all private companies; the campaign targeted DoD domains but no government system is reported compromised in this campaign.
+  tradecraft: The Register describes credential theft at the firearms maker, a default administrator password at the Mexican ERP and a module that checked a breach database for leaked credentials (credentials), and a SQL injection followed by a forged single-sign-on admin session at the DoD research contractor (privilege escalation). No zero-day, persistence or evasion is reported for this campaign.
+  dwell: The campaign ran from November 18 to 26, 2026, and SOCRadar, a third party, found it through the operator's exposed working directories, but no detection date is given, so dwell is counted as 0 and not inflated.
+  statutes: Breaking into the four companies' systems and copying their data is unauthorized access under 18 USC 1030(a)(2)(C). No loss figure, financial gain or further crime is reported, so the one-year misdemeanor maximum is used, although the stolen payment-gateway credentials could support more. This is the human operator's exposure.
+confidence: low
+sources:
+  - {url: "https://socradar.io/research/artex-agents-us-government-networks/", kind: primary, publisher: SOCRadar}
+  - {url: "https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429", kind: news, publisher: The Register, title: "ARTEX agents posed as an Air Force colonel to self-register on a DoD platform"}
+  - {url: "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/", kind: news, publisher: CyberScoop, title: "Exposed servers reveal how AI agents are going after the US government"}
+  - {url: "https://siliconangle.com/2026/12/24/artex-agents-posed-as-an-air-force-colonel-in-attacks-on-us-government-organizations/", kind: news, publisher: SiliconANGLE, title: "ARTEX agents posed as an Air Force colonel in attacks on US government organizations"}
