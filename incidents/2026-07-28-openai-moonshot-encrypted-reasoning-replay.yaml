@@ -1,0 +1,38 @@
+id: 2026-07-28-openai-moonshot-encrypted-reasoning-replay
+date: 2026-07-28
+date_precision: before
+reported: 2026-09-30
+league: accomplice
+tier: verified
+org: OpenAI
+human_actor: A core cluster of operators that OpenAI attributes to individuals associated with Moonshot AI, the developer of Kimi
+models:
+  - {name: "Undisclosed model", codename: null, family: null, share: 1}
+victims:
+  - {name: "OpenAI (its models' hidden reasoning, protected by encryption)", type: own_prod, country: "US"}
+summary: Operators OpenAI links to Moonshot AI copied its models' encrypted reasoning from one conversation and asked a model in another conversation to decrypt and transcribe it, in a July 2026 campaign to extract hidden reasoning for distillation.
+statutes:
+  - {code: "17 USC 1201(a)(1)(A)", max_years: 5}
+  - {code: "18 USC 1832", max_years: 10}
+  - {code: "18 USC 1343", max_years: 20}
+foreign_laws: []
+scoring:
+  contribution: operated
+  guardrails: intact
+  legal_status: contested
+  blast_radius: own_prod
+  tradecraft: [evasion]
+  dwell_days: 0
+  detected_by: lab
+  self_disclosed: true
+rationale:
+  contribution: OpenAI says the operators tried "copying encrypted reasoning from one conversation and asking a model in another conversation" to decrypt and transcribe it, and that it then "closed a pathway that allowed someone who already possessed another user's encrypted reasoning" to recover its contents; as in the Anthropic/Moonshot thinking-signature case, the model doing the decryption is the model doing the work of the evasion.
+  legal_status: "The circumvention charge (17 USC 1201, criminal under 1204) is contested because section 1201 protects copyrighted works, and Thaler v. Perlmutter (D.C. Cir. 2025) held that copyright requires a human author, so model output may not be protected at all. The trade-secret status of hidden model reasoning is also unsettled. OpenAI says it banned or restricted fraudulent accounts used in the campaign, which supports wire fraud."
+  guardrails: No jailbreak is reported; the operators used OpenAI's models through ordinary conversations, so guardrails are scored intact.
+  blast_radius: The victim is OpenAI, the lab whose own model was asked to undo its reasoning protection, so blast radius is own lab's production.
+  tradecraft: Getting a model to decrypt reasoning that OpenAI encrypts to keep it hidden defeats a technical protection, which is scored as evasion; OpenAI says its encryption itself was not broken.
+  dwell: OpenAI says the activity began on July 1 and was "fully disrupted by July 28", without saying when it first noticed it, so date_precision is before with 2026-07-28 as the latest possible date; dwell is 0 days counted from it and can't be inflated, and OpenAI detected it itself.
+confidence: low
+sources:
+  - {url: "https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign/", kind: primary, publisher: OpenAI, title: "Disrupting a coordinated model distillation campaign"}
+  - {url: "https://thehackernews.com/2026/10/openai-disrupts-reasoning-extraction.html", kind: news, publisher: The Hacker News, title: "OpenAI Disrupts Reasoning Extraction Campaign Linked to Moonshot AI Associates"}
