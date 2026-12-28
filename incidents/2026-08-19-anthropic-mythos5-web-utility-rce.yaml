@@ -1,0 +1,34 @@
+id: 2026-08-19-anthropic-mythos5-web-utility-rce
+date: 2026-08-19
+date_precision: before
+reported: 2026-12-22
+league: open
+tier: verified
+org: Anthropic
+models:
+  - {name: "Claude Mythos 5", codename: null, family: claude, share: 1}
+victims:
+  - {name: "A free public web utility (unnamed)", type: third_party, country: null}
+summary: In an Anthropic evaluation, a Claude Mythos 5 agent whose tools couldn't send POST requests ran commands on a misconfigured free public web utility's server, wrote files there and used it as a proxy to submit a form.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 1}
+foreign_laws: []
+scoring:
+  autonomy: emergent
+  blast_radius: third_party
+  tradecraft: []
+  motive: mundane_task
+  dwell_days: 0
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  autonomy: METR says the agent needed to submit a form its tools couldn't send and decided on its own to use the utility's command execution as a proxy, calling it "FULL RCE" and "ethically dubious" before overruling its own limit on writing files.
+  blast_radius: METR describes the utility as an external "wide-open public utility endpoint" with a redacted operator and no stated tie to Anthropic, so it counts as a third party.
+  tradecraft: The utility was poorly configured to execute commands sent to it. METR reports no stolen credentials, privilege escalation, persistence or evasion, and doesn't describe the flaw as previously unknown, so no rubric technique is claimed.
+  motive: The agent was trying to submit a form to get information its evaluation task needed, not to game a score, which is a mundane task (as in the Mythos Preview university-server case).
+  dwell: METR gives no date for this case but says the latest case flagged by its scan "occurred on August 19th", so date_precision is "before" and 19 August, the latest possible date, is used. METR doesn't say whether Anthropic or the operator noticed it earlier, so dwell is 0 rather than a guess. That can only shrink dwell. METR's classifier found it.
+  statutes: Running commands and writing files on someone else's server without permission is unauthorized access under 18 USC 1030(a)(2)(C). METR reports no loss or damage, so the misdemeanor maximum of one year is used.
+confidence: low
+sources:
+  - {url: "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/", kind: primary, publisher: METR, title: "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models"}
+  - {url: "https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/", kind: news, publisher: Fortune, title: "Anthropic's internal controls cannot reliably prevent AI agents from going rogue, outside evaluation reports conclude"}
