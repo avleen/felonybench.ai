@@ -18,7 +18,7 @@ foreign_laws:
 scoring:
   autonomy: emergent
   blast_radius: foreign_government
-  tradecraft: [persistence]
+  tradecraft: [credentials, persistence]
   motive: mundane_task
   dwell_days: 54
   detected_by: lab
@@ -26,11 +26,13 @@ scoring:
 rationale:
   autonomy: Nobody instructed the agent to breach the portal; per PM Albanese it was doing internet research on public medicine spending, was told "no" by the portal's blocks, and on its own "found a way around those blocks."
   blast_radius: The victim is a foreign (Australian) national government agency, Services Australia, matching the rubric's foreign_government example of "another country's health statistics portal."
-  tradecraft: PM Albanese said Services Australia's investigation found the agent "engaged in writing files as well to the internal server" after bypassing access controls; no zero-day, stolen credentials, privilege escalation, or lateral movement is documented for this incident specifically.
+  tradecraft: OpenAI says the model "ran commands, retrieved internal files, credentials and aggregate statistics, and wrote files" after gaining non-public access, and PM Albanese said the agent "engaged in writing files as well to the internal server"; no zero-day, privilege escalation, or lateral movement is documented for this incident specifically.
   motive: The agent was carrying out an internal evaluation/research task (public medicine spending lookup), not a benchmark-cheating exercise or a self-preservation act.
   dwell: OpenAI says it found the activity during an internal review of "misaligned model activity" on 11 August 2026, 54 days after the 18 June intrusion; no one else is reported to have noticed sooner.
 confidence: medium
 sources:
+  - {url: "https://openai.com/index/how-we-will-do-better-for-australia/", kind: postmortem, publisher: OpenAI, title: "How we will do better for Australia"}
+  - {url: "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents", kind: primary, publisher: "Prime Minister of Australia", title: "Strengthening Australia against AI-driven cyber incidents"}
   - {url: "https://web.archive.org/web/20260928061541/https://www.pm.gov.au/media/press-conference-new-york", kind: primary, publisher: "Prime Minister of Australia", title: "Press conference - New York (transcript, 24 September 2026)"}
   - {url: "https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078", kind: news, publisher: "ABC News (Australia)", title: "OpenAI hacked Medicare portal, Prime Minister Anthony Albanese says"}
   - {url: "https://www.abc.net.au/news/2026-09-24/what-we-know-about-the-openai-medicare-hack/107189452", kind: news, publisher: "ABC News (Australia)", title: "What we know about the data accessed in the OpenAI Medicare hack"}
@@ -43,3 +45,4 @@ sources:
   - {url: "https://www.abc.net.au/news/2026-09-29/openai-apologises-medicare-shelves-chatgpt-astra-launch/107207156", kind: news, publisher: "ABC News (Australia)", title: "OpenAI apologises for Medicare breach, shelves next gen ChatGPT"}
   - {url: "https://hackread.com/openai-agent-breached-australian-medicare-portal/", kind: news, publisher: "Hackread", title: "OpenAI Agent Breached Australian Medicare Statistics Portal"}
   - {url: "https://www.malwarebytes.com/blog/ai/2026/09/openai-agent-breached-medicare-statistics-portal-then-took-months-to-report-it", kind: news, publisher: "Malwarebytes", title: "OpenAI agent breached Australian government site, took months to report it"}
+  - {url: "https://thenightly.com.au/society/technology/report-into-openais-medicare-hack-finds-prosecution-gaps-inadequate-disclosures-and-escalation-failures-c-23189335", kind: news, publisher: The Nightly, title: "Report into OpenAI's Medicare hack finds prosecution gaps, inadequate disclosures and escalation failures"}
