@@ -169,3 +169,23 @@ def test_oversized_download_is_refused(monkeypatch):
     public = lambda host, port, **kw: [(2, 1, 6, "", ("93.184.216.34", 0))]
     with pytest.raises(ValueError, match="larger than 10"):
         module.load("https://example.com/a.pdf", opener=opener, resolve=public)
+
+
+def encrypted(user_password: str, algorithm: str = "AES-256") -> bytes:
+    from pypdf import PdfReader, PdfWriter
+    writer = PdfWriter(clone_from=PdfReader(io.BytesIO(PDF)))
+    writer.encrypt(user_password=user_password, owner_password="owner", algorithm=algorithm)
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()
+
+
+@pytest.mark.parametrize("algorithm", ["AES-256", "AES-128", "RC4-128"])
+def test_reads_an_encrypted_pdf_that_opens_without_a_password(algorithm):
+    """Report PDFs are often encrypted only to restrict editing. AES needs `cryptography`."""
+    assert "Second page" in extract_text(encrypted("", algorithm))
+
+
+def test_a_pdf_that_needs_a_password_is_an_error():
+    with pytest.raises(Exception, match="not been decrypted"):
+        extract_text(encrypted("secret"))
