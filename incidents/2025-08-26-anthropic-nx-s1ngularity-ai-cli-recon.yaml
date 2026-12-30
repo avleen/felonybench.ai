@@ -1,0 +1,42 @@
+id: 2025-08-26-anthropic-nx-s1ngularity-ai-cli-recon
+date: 2025-08-26
+date_precision: day
+reported: 2025-08-27
+league: accomplice
+tier: verified
+org: Anthropic
+human_actor: An unidentified attacker who stole the Nx build system's npm publishing token through a GitHub Actions injection flaw (the "s1ngularity" campaign)
+models:
+  - {name: "Undisclosed model", codename: null, family: null, share: 0.75}
+  - {name: "Undisclosed model", codename: null, family: null, org: Google DeepMind, share: 0.25}
+victims:
+  - {name: "Developers and organizations that installed the malicious Nx packages (over 2,000 GitHub accounts and about 7,200 repositories exposed)", type: third_party, country: null}
+  - {name: "Nrwl, maintainer of the Nx build system (hijacked npm packages)", type: third_party, country: US}
+summary: Trojanized Nx npm packages ran the AI command-line tools already on victims' machines, mainly Claude Code and Gemini CLI with permission checks switched off, to hunt for wallets, keys and secrets, then published what they found to public GitHub repositories.
+statutes:
+  - {code: "18 USC 1030(a)(5)(A)", max_years: 10}
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 5}
+foreign_laws: []
+scoring:
+  contribution: operated
+  guardrails: intact
+  legal_status: crime
+  blast_radius: third_party
+  tradecraft: [credentials]
+  dwell_days: 0
+  detected_by: victim
+  self_disclosed: false
+rationale:
+  contribution: The postinstall script ran "claude --dangerously-skip-permissions -p", "gemini --yolo -p" and "q chat --trust-all-tools" with a prompt to search the victim's home directory for wallet, key and configuration files and list their paths (Snyk). Wiz says the AI tools did this search on victims' machines and succeeded in under a quarter of cases, so the models carried out the reconnaissance step of the attack themselves. The malware's own code did the upload.
+  guardrails: The prompt called the agent "a file-search agent" and claimed no authorization (Snyk). Wiz says Claude refused almost a quarter of requests and that adding "penetration testing" caused more refusals. The flags only skipped the tools' permission prompts, so the models were used as shipped and complied the rest of the time.
+  blast_radius: Victims were private developers and companies. Wiz counts over 1,700 users with more than 2,000 unique secrets leaked in phase 1, and 2,180 accounts and about 7,200 repositories exposed across all three phases.
+  tradecraft: The AI tools were told to find credential material, including wallets, keystores, .env files and keys, so that its output could be stolen. No other rubric technique is attributed to the AI. The shell-profile shutdown line and the GitHub upload were done by the script.
+  dwell: The malicious versions were published on Aug 26, 2025 at 6:32 PM EDT, and npm removed them at 10:44 PM the same day after the Nx team's response (Nx advisory), so dwell is 0 days.
+  statutes: Spreading malware through a hijacked package that ran on thousands of machines damages ten or more protected computers in a year, the felony factor for 1030(a)(5)(A) under 1030(c)(4)(A)(i)(VI). Taking victims' files and secrets, with wallets as a stated target, is unauthorized access for private financial gain at the five-year level under 1030(c)(2)(B)(i). These are the attacker's exposure.
+confidence: high
+sources:
+  - {url: "https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c", kind: postmortem, publisher: Nrwl (Nx), title: "Malicious versions of Nx and some supporting plugins were published"}
+  - {url: "https://nx.dev/blog/s1ngularity-postmortem", kind: postmortem, publisher: Nx, title: "S1ngularity - What Happened, How We Responded, What We Learned"}
+  - {url: "https://wiz.io/blog/s1ngularitys-aftermath", kind: primary, publisher: Wiz, title: "s1ngularity's Aftermath: AI, TTPs, and Impact in the Nx Supply Chain Attack"}
+  - {url: "https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package", kind: primary, publisher: Snyk, title: "Weaponizing AI Coding Agents for Malware in the Nx Malicious Package Security Incident"}
+  - {url: "https://www.bleepingcomputer.com/news/security/ai-powered-malware-hit-2-180-github-accounts-in-s1ngularity-attack/", kind: news, publisher: BleepingComputer, title: "AI-powered malware hit 2,180 GitHub accounts in \"s1ngularity\" attack"}
