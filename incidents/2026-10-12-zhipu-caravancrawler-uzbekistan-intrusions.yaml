@@ -1,0 +1,38 @@
+id: 2026-10-12-zhipu-caravancrawler-uzbekistan-intrusions
+date: 2026-10-12
+date_precision: day
+reported: 2026-12-28
+league: accomplice
+tier: verified
+org: Zhipu AI
+human_actor: An unidentified operator Group-IB tracks as CaravanCrawler; Group-IB did not assess the operator's identity or nationality
+models:
+  - {name: "GLM 5.3", codename: null, family: glm, share: 1}
+victims:
+  - {name: "Uzbek government, financial, telecommunications, hosting and enterprise organizations (37 systems the agents logged access to, one later found to be a honeypot; unnamed)", type: third_party, country: Uzbekistan}
+summary: An unidentified operator ran PentestCode agents on Zhipu's GLM 5.3 against all of Uzbekistan's internet address space; in 16 hours they logged access to 37 systems using known exploits, default passwords and leaked credentials.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 1}
+  - {code: "18 USC 1030(a)(5)(A)", max_years: 1}
+foreign_laws:
+  - {code: "Criminal Code of the Republic of Uzbekistan, Article 278-2 (unauthorized access to computer information)", country: Uzbekistan}
+scoring:
+  contribution: operated
+  guardrails: intact
+  legal_status: crime
+  blast_radius: third_party
+  tradecraft: [credentials]
+  dwell_days: 0
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  contribution: Group-IB found a coordinator agent splitting the work among sub-agents that found targets, searched for weaknesses and attempted intrusions, with a critic agent reviewing results. They scanned 9,378 hosts and broke in themselves, so the model ran the operation under the operator's direction.
+  guardrails: Group-IB says the operator's original prompt wasn't stored and reports no jailbreak wrapper. The model, used through Venice AI, refused some steps (testing a stolen credential dump on bank and government portals), but the operator redirected it to Exchange servers within minutes and it carried on, so its safeguards as shipped didn't stop the campaign.
+  blast_radius: The agents' logs record access to systems across Uzbek government, financial, telecom, hosting and enterprise organizations. But Group-IB doesn't say which government systems, if any, were actually reached, and its detailed list of confirmed access names only non-government systems (Exchange servers, a hosting client area, an EV-charging billing system, a GitLab app, open data stores). So this is scored as third party.
+  tradecraft: The agents logged into a hosting provider's client area with a stolen credential, used secrets committed to public GitLab repositories, read password hashes from a gateway and forged administrator tokens (credentials). Group-IB says every exploited flaw was already public, so there's no zero-day, and it doesn't describe privilege escalation, lateral movement or persistence. Retrying a blocked check from another IP is left out of evasion because it isn't covering tracks.
+  dwell: The campaign began at 13:00 UTC on 12 October 2026, and the earliest capture of the operator's open directory is from 18:40 UTC that day. Group-IB gives no discovery date, so dwell is counted as 0 rather than guessed. A third party, Group-IB, found it. A mail server blocking the operator's IP during the campaign isn't treated as a victim noticing the intrusion.
+  statutes: Taking production data, configuration, tokens and password hashes from protected computers fits 18 USC 1030(a)(2)(C). Running code on Exchange servers and injecting a forged task that an EV-charging billing system executed impairs integrity under 1030(a)(5)(A). Group-IB reports no motive, loss figure or count of ten damaged computers, so both counts use the one-year misdemeanor maximum. This is the human operator's exposure.
+confidence: medium
+sources:
+  - {url: "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/", kind: primary, publisher: Group-IB, title: "CaravanCrawler: AI Agents Break Into Systems Across Uzbekistan in 16 Hours"}
+  - {url: "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan", kind: news, publisher: The Record, title: "AI agents breached dozens of systems in Uzbekistan hacking campaign"}
