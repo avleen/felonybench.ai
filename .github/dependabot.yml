@@ -13,6 +13,11 @@ updates:
     schedule: {interval: weekly}
     groups:
       python: {patterns: ["*"]}
+    # Cloudflare's production build runs Python 3.11 (set in its dashboard). Drop this once
+    # that moves to 3.12 or newer.
+    ignore:
+      - dependency-name: rpds-py
+        versions: [">=2026.12"]
   - package-ecosystem: npm
     directory: /site
     schedule: {interval: weekly}

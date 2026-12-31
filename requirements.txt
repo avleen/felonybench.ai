@@ -13,5 +13,5 @@ packaging==26.4
 pluggy==1.7.0
 pygments==2.21.1
 referencing==0.37.0
-rpds-py==2026.12.2
+rpds-py==2026.9.1  # 2026.12+ needs Python 3.12; Cloudflare production builds on 3.11
 typing-extensions==4.16.0
