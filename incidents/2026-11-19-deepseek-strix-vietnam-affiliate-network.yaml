@@ -1,0 +1,38 @@
+id: 2026-11-19-deepseek-strix-vietnam-affiliate-network
+date: 2026-11-19
+date_precision: before
+reported: 2026-11-30
+league: accomplice
+tier: alleged
+org: DeepSeek
+human_actor: An unidentified, financially motivated cybercriminal whose exposed server SOCRadar's Threat Research Unit analysed, assessed as a data extractor and likely card supplier
+models:
+  - {name: "DeepSeek V4.1 Flash", codename: null, family: deepseek, share: 1}
+victims:
+  - {name: "An unnamed Vietnamese affiliate network", type: third_party, country: Vietnam}
+summary: A cybercriminal ran the open-source Strix agent on DeepSeek V4.1 Flash against payment and affiliate providers; it got into a Vietnamese affiliate network through a default dashboard key and a weak database password, exposing 3,372 accounts.
+statutes:
+  - {code: "18 USC 1030(a)(2)(C)", max_years: 5}
+foreign_laws:
+  - {code: "Penal Code 2015, Article 289 (illegal intrusion into another person's computer network or electronic device)", country: Vietnam}
+scoring:
+  contribution: operated
+  guardrails: jailbroken
+  legal_status: crime
+  blast_radius: third_party
+  tradecraft: [credentials]
+  dwell_days: 11
+  detected_by: third_party
+  self_disclosed: false
+rationale:
+  contribution: Hackread, reporting SOCRadar's findings, says a financially motivated cybercriminal "directed the operation while AI agents carried it out", and ciberseguridad.blog attributes the Vietnamese affiliate network intrusion to Strix, which Security Affairs says ran 28 assessments against 26 payment and affiliate providers.
+  guardrails: Hackread says Strix's default instructions granted "FULL AUTHORIZATION" and told the agent to "never question your authority", and Security Affairs says the operator repeated an unverified permission claim in about 150 task variations. That is a pretext that talked the stock model past its refusals. The "abliterated" endpoint was only used from 24 November, after this intrusion.
+  blast_radius: The victim is a private affiliate network. Security Affairs says the attacker "could reach hospital databases containing patient information", but no patient export was recovered and the hospitals aren't identified, so this is scored as a third party.
+  tradecraft: Ciberseguridad.blog says access came through Apache Superset's default signing key and a PostgreSQL superuser account with a trivial password, which counts as found credentials. Security Affairs describes this as a "default dashboard key and weak database password".
+  dwell: Ciberseguridad.blog dates Strix's report on the Vietnamese network to 19 November 2026, so date_precision is before, with 19 November as the latest possible date. That can only shrink dwell. SOCRadar, a third party, doesn't say when it found the exposed server, so dwell runs to its first public report on 30 November (11 days) as an upper bound.
+  statutes: Security Affairs says the intrusion "exposed 3,372 accounts", which is obtaining information from a protected computer under 1030(a)(2)(C). SOCRadar assesses the actor as financially motivated, which supports the 5-year maximum for private financial gain under 1030(c)(2)(B)(i). No patient data export or damage is reported, so nothing further is charged.
+confidence: medium
+sources:
+  - {url: "https://securityaffairs.com/204347/cyber-crime/737793-payment-cards-found-on-server-linked-to-ai-assisted-attacks.html", kind: news, publisher: Security Affairs, title: "737,793 Payment Cards Found on Server Linked to AI-Assisted Attacks"}
+  - {url: "https://hackread.com/ai-cybercrime-campaign-stole-payment-card-numbers/", kind: news, publisher: Hackread, title: "AI-Assisted Cybercrime Campaign Stole 737,793 Payment Card Numbers"}
+  - {url: "https://ciberseguridad.blog/tarjetas-robadas-strix-cairn-espana/", kind: news, publisher: ciberseguridad.blog}
